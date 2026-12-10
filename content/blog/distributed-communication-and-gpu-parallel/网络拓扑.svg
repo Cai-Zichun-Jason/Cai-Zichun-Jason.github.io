@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="430" viewBox="0 0 1120 860" role="img" aria-label="集合通信常见拓扑图">
+  <defs>
+    <style>
+      .panel{fill:#ffffff;stroke:#c7c7c7;stroke-width:3;}
+      .node{fill:#e9fbf7;stroke:#0f9d8a;stroke-width:5;}
+      .edge{stroke:#0f9d8a;stroke-width:6;fill:none;stroke-linecap:round;stroke-linejoin:round;}
+      .dash{stroke:#8091a7;stroke-width:4;fill:none;stroke-dasharray:12 10;}
+      .title{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,Helvetica,sans-serif;font-size:30px;font-weight:700;fill:#111111;}
+      .desc{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,Helvetica,sans-serif;font-size:22px;fill:#444444;}
+      .num{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,Helvetica,sans-serif;font-size:26px;font-weight:500;fill:#111111;text-anchor:middle;dominant-baseline:middle;}
+      .step{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",Arial,Helvetica,sans-serif;font-size:28px;font-weight:500;fill:#111111;text-anchor:middle;}
+      marker#arrow path{fill:#0f9d8a;}
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" />
+    </marker>
+  </defs>
+
+  <!-- panels -->
+  <rect x="40" y="40" width="500" height="360" rx="24" class="panel"/>
+  <rect x="580" y="40" width="500" height="360" rx="24" class="panel"/>
+  <rect x="40" y="430" width="500" height="360" rx="24" class="panel"/>
+  <rect x="580" y="430" width="500" height="360" rx="24" class="panel"/>
+
+  <!-- Ring -->
+  <path d="M180 180 L310 85" class="edge" marker-end="url(#arrow)"/>
+  <path d="M370 110 L470 185" class="edge" marker-end="url(#arrow)"/>
+  <path d="M450 245 L350 325" class="edge" marker-end="url(#arrow)"/>
+  <path d="M290 300 L200 230" class="edge" marker-end="url(#arrow)"/>
+  <circle cx="130" cy="190" r="38" class="node"/><text x="130" y="190" class="num">3</text>
+  <circle cx="330" cy="90" r="38" class="node"/><text x="330" y="90" class="num">0</text>
+  <circle cx="470" cy="190" r="38" class="node"/><text x="470" y="190" class="num">1</text>
+  <circle cx="330" cy="320" r="38" class="node"/><text x="330" y="320" class="num">2</text>
+  <text x="80" y="340" class="title">Ring</text>
+  <text x="80" y="378" class="desc">环形通信，适合大数据量传输</text>
+
+  <!-- Tree -->
+  <path d="M810 110 L720 190" class="edge"/>
+  <path d="M810 110 L930 190" class="edge"/>
+  <path d="M720 190 L660 300" class="edge"/>
+  <path d="M720 190 L790 300" class="edge"/>
+  <path d="M930 190 L870 300" class="edge"/>
+  <path d="M930 190 L1000 300" class="edge"/>
+  <circle cx="810" cy="90" r="38" class="node"/><text x="810" y="90" class="num">0</text>
+  <circle cx="720" cy="190" r="38" class="node"/><text x="720" y="190" class="num">1</text>
+  <circle cx="930" cy="190" r="38" class="node"/><text x="930" y="190" class="num">2</text>
+  <circle cx="660" cy="305" r="38" class="node"/><text x="660" y="305" class="num">3</text>
+  <circle cx="790" cy="305" r="38" class="node"/><text x="790" y="305" class="num">4</text>
+  <circle cx="870" cy="305" r="38" class="node"/><text x="870" y="305" class="num">5</text>
+  <circle cx="1000" cy="305" r="38" class="node"/><text x="1000" y="305" class="num">6</text>
+  <text x="620" y="340" class="title">Tree</text>
+  <text x="620" y="378" class="desc">树形通信，减少通信轮数</text>
+
+  <!-- Recursive Doubling -->
+  <path d="M170 550 H430 V710 H170 Z" class="edge"/>
+  <circle cx="170" cy="550" r="38" class="node"/><text x="170" y="550" class="num">0</text>
+  <circle cx="430" cy="550" r="38" class="node"/><text x="430" y="550" class="num">1</text>
+  <circle cx="170" cy="710" r="38" class="node"/><text x="170" y="710" class="num">2</text>
+  <circle cx="430" cy="710" r="38" class="node"/><text x="430" y="710" class="num">3</text>
+  <text x="300" y="500" class="step">Step 1</text>
+  <text x="300" y="640" class="step">Step 2</text>
+  <text x="80" y="755" class="title">Recursive Doubling</text>
+  <text x="80" y="788" class="desc">递归倍增，对数级通信轮数</text>
+
+  <!-- Hierarchical -->
+  <rect x="640" y="500" width="200" height="250" rx="20" class="dash"/>
+  <rect x="885" y="500" width="200" height="250" rx="20" class="dash"/>
+  <path d="M740 575 V675" class="edge"/>
+  <path d="M985 575 V675" class="edge"/>
+  <path d="M740 575 H985" class="edge"/>
+  <circle cx="740" cy="575" r="38" class="node"/><text x="740" y="575" class="num">0</text>
+  <circle cx="740" cy="675" r="38" class="node"/><text x="740" y="675" class="num">1</text>
+  <circle cx="985" cy="575" r="38" class="node"/><text x="985" y="575" class="num">2</text>
+  <circle cx="985" cy="675" r="38" class="node"/><text x="985" y="675" class="num">3</text>
+  <text x="620" y="755" class="title">Hierarchical</text>
+  <text x="620" y="788" class="desc">分层通信，区分组内与组间开销</text>
+</svg>

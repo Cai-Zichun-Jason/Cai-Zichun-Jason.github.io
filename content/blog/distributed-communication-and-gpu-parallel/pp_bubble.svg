@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-pp" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 344" width="860" height="344">
+  <style>
+    #svg-pp text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; }
+    #svg-pp .title { font-size: 16.5px; font-weight: 700; fill: #0F172A; }
+    #svg-pp .sub { font-size: 12px; fill: #64748B; }
+    #svg-pp .gpu-t { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    #svg-pp .gpu-s { font-size: 11px; fill: #64748B; }
+    #svg-pp .tick { font-size: 11px; font-weight: 600; fill: #64748B; }
+    #svg-pp .blk { font-size: 12.5px; font-weight: 700; fill: #0F172A; }
+    #svg-pp .bub { font-size: 11px; font-weight: 600; fill: #DC2626; }
+    #svg-pp .leg { font-size: 11.5px; font-weight: 600; fill: #334155; }
+    #svg-pp .note { font-size: 11.5px; fill: #475569; }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="858" height="342" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="20" y="28" class="title">流水线并行（PP）时间轴与气泡（Bubble）动态示意（GPipe 调度）</text>
+  <text x="20" y="47" class="sub">3 阶段（P=3）× 4 个 Micro-batch（M=4）· 观察前向波逐级下传、反向波逐级回传与 GPU 空等气泡</text>
+  <line x1="20" y1="56" x2="840" y2="56" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="20" y1="286" x2="840" y2="286" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Time Axis Header -->
+  <text x="20" y="80" class="gpu-t">时间轴 t</text>
+  <line x1="80" y1="76" x2="836" y2="76" stroke="#CBD5E1" stroke-width="1.5"/>
+  <polygon points="834,72 842,76 834,80" fill="#94A3B8"/>
+
+  <!-- Time Ticks t0..t11 (colX = 122 + k*60, center = 149 + k*60) -->
+  <text x="149" y="92" text-anchor="middle" class="tick">t0</text>
+  <text x="209" y="92" text-anchor="middle" class="tick">t1</text>
+  <text x="269" y="92" text-anchor="middle" class="tick">t2</text>
+  <text x="329" y="92" text-anchor="middle" class="tick">t3</text>
+  <text x="389" y="92" text-anchor="middle" class="tick">t4</text>
+  <text x="449" y="92" text-anchor="middle" class="tick">t5</text>
+  <text x="509" y="92" text-anchor="middle" class="tick">t6</text>
+  <text x="569" y="92" text-anchor="middle" class="tick">t7</text>
+  <text x="629" y="92" text-anchor="middle" class="tick">t8</text>
+  <text x="689" y="92" text-anchor="middle" class="tick">t9</text>
+  <text x="749" y="92" text-anchor="middle" class="tick">t10</text>
+  <text x="809" y="92" text-anchor="middle" class="tick">t11</text>
+
+  <!-- Row Track Backgrounds -->
+  <rect x="118" y="98" width="722" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="118" y="162" width="722" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="118" y="226" width="722" height="46" rx="7" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- GPU Labels -->
+  <circle cx="24" cy="117" r="4.5" fill="#2563EB"/>
+  <text x="34" y="121" class="gpu-t">GPU 0</text>
+  <text x="34" y="137" class="gpu-s">第 1~20 层</text>
+
+  <circle cx="24" cy="181" r="4.5" fill="#059669"/>
+  <text x="34" y="185" class="gpu-t">GPU 1</text>
+  <text x="34" y="201" class="gpu-s">第 21~40 层</text>
+
+  <circle cx="24" cy="245" r="4.5" fill="#7C3AED"/>
+  <text x="34" y="249" class="gpu-t">GPU 2</text>
+  <text x="34" y="265" class="gpu-s">第 41~60 层</text>
+
+  <!-- Sweeping Time Cursor Highlight Band -->
+  <rect y="96" width="54" height="178" rx="6" fill="#3B82F6" fill-opacity="0.11" stroke="#3B82F6" stroke-width="1.2" stroke-opacity="0.45">
+    <animate attributeName="x" dur="6.4s" repeatCount="indefinite"
+      values="122;122;182;242;302;362;422;482;542;602;662;722;782;782"
+      keyTimes="0;0.04;0.10;0.16;0.22;0.28;0.34;0.40;0.46;0.52;0.58;0.64;0.70;1" calcMode="discrete"/>
+    <animate attributeName="opacity" dur="6.4s" repeatCount="indefinite"
+      values="0;1;1;0;0" keyTimes="0;0.04;0.75;0.77;1"/>
+  </rect>
+
+  <!-- P2P Send/Recv Diagonal Handoff Arrows (tucked cleanly in 18px inter-row corridors!) -->
+  <!-- Forward handoffs GPU0 -> GPU1 (at t0->t1, t1->t2, t2->t3, t3->t4) -->
+  <g stroke="#2563EB" stroke-width="1.5" fill="none" stroke-opacity="0.65">
+    <path d="M 164 144 L 194 162" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.09;0.11;0.96;1"/></path>
+    <path d="M 224 144 L 254 162" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.15;0.17;0.96;1"/></path>
+    <path d="M 284 144 L 314 162" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.21;0.23;0.96;1"/></path>
+    <path d="M 344 144 L 374 162" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.27;0.29;0.96;1"/></path>
+    <!-- Forward handoffs GPU1 -> GPU2 -->
+    <path d="M 224 208 L 254 226" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.15;0.17;0.96;1"/></path>
+    <path d="M 284 208 L 314 226" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.21;0.23;0.96;1"/></path>
+    <path d="M 344 208 L 374 226" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.27;0.29;0.96;1"/></path>
+    <path d="M 404 208 L 434 226" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.33;0.35;0.96;1"/></path>
+  </g>
+  <!-- Backward handoffs GPU2 -> GPU1 -> GPU0 -->
+  <g stroke="#059669" stroke-width="1.5" fill="none" stroke-opacity="0.65">
+    <path d="M 524 226 L 554 208" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.45;0.47;0.96;1"/></path>
+    <path d="M 584 226 L 614 208" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.51;0.53;0.96;1"/></path>
+    <path d="M 644 226 L 674 208" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.57;0.59;0.96;1"/></path>
+    <path d="M 704 226 L 734 208" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.63;0.65;0.96;1"/></path>
+    <!-- GPU1 -> GPU0 -->
+    <path d="M 584 162 L 614 144" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.51;0.53;0.96;1"/></path>
+    <path d="M 644 162 L 674 144" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.57;0.59;0.96;1"/></path>
+    <path d="M 704 162 L 734 144" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.63;0.65;0.96;1"/></path>
+    <path d="M 764 162 L 794 144" opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.69;0.71;0.96;1"/></path>
+  </g>
+
+  <!-- ==================== GPU 0 ROW (y=104, h=34) ==================== -->
+  <!-- F1..F4 (t0..t3) -->
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.03;0.05;0.96;1"/>
+    <rect x="122" y="104" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="149" y="126" text-anchor="middle" class="blk">F1</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.09;0.11;0.96;1"/>
+    <rect x="182" y="104" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="209" y="126" text-anchor="middle" class="blk">F2</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.15;0.17;0.96;1"/>
+    <rect x="242" y="104" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="269" y="126" text-anchor="middle" class="blk">F3</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.21;0.23;0.96;1"/>
+    <rect x="302" y="104" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="329" y="126" text-anchor="middle" class="blk">F4</text>
+  </g>
+  <!-- Bubbles (t4..t7) -->
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.27;0.29;0.96;1"/>
+    <rect x="362" y="104" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="389" y="125" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.33;0.35;0.96;1"/>
+    <rect x="422" y="104" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="449" y="125" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.39;0.41;0.96;1"/>
+    <rect x="482" y="104" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="509" y="125" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.45;0.47;0.96;1"/>
+    <rect x="542" y="104" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="569" y="125" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <!-- B4..B1 (t8..t11) -->
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.51;0.53;0.96;1"/>
+    <rect x="602" y="104" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="629" y="126" text-anchor="middle" class="blk">B4</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.57;0.59;0.96;1"/>
+    <rect x="662" y="104" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="689" y="126" text-anchor="middle" class="blk">B3</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.63;0.65;0.96;1"/>
+    <rect x="722" y="104" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="749" y="126" text-anchor="middle" class="blk">B2</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.69;0.71;0.96;1"/>
+    <rect x="782" y="104" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="809" y="126" text-anchor="middle" class="blk">B1</text>
+  </g>
+
+  <!-- ==================== GPU 1 ROW (y=168, h=34) ==================== -->
+  <!-- Bubble t0 -->
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.03;0.05;0.96;1"/>
+    <rect x="122" y="168" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="149" y="189" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <!-- F1..F4 (t1..t4) -->
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.09;0.11;0.96;1"/>
+    <rect x="182" y="168" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="209" y="190" text-anchor="middle" class="blk">F1</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.15;0.17;0.96;1"/>
+    <rect x="242" y="168" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="269" y="190" text-anchor="middle" class="blk">F2</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.21;0.23;0.96;1"/>
+    <rect x="302" y="168" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="329" y="190" text-anchor="middle" class="blk">F3</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.27;0.29;0.96;1"/>
+    <rect x="362" y="168" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="389" y="190" text-anchor="middle" class="blk">F4</text>
+  </g>
+  <!-- Bubbles t5, t6 -->
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.33;0.35;0.96;1"/>
+    <rect x="422" y="168" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="449" y="189" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.39;0.41;0.96;1"/>
+    <rect x="482" y="168" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="509" y="189" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <!-- B4..B1 (t7..t10) -->
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.45;0.47;0.96;1"/>
+    <rect x="542" y="168" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="569" y="190" text-anchor="middle" class="blk">B4</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.51;0.53;0.96;1"/>
+    <rect x="602" y="168" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="629" y="190" text-anchor="middle" class="blk">B3</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.57;0.59;0.96;1"/>
+    <rect x="662" y="168" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="689" y="190" text-anchor="middle" class="blk">B2</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.63;0.65;0.96;1"/>
+    <rect x="722" y="168" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="749" y="190" text-anchor="middle" class="blk">B1</text>
+  </g>
+  <!-- Bubble t11 -->
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.69;0.71;0.96;1"/>
+    <rect x="782" y="168" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="809" y="189" text-anchor="middle" class="bub">气泡</text>
+  </g>
+
+  <!-- ==================== GPU 2 ROW (y=232, h=34) ==================== -->
+  <!-- Bubbles t0, t1 -->
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.03;0.05;0.96;1"/>
+    <rect x="122" y="232" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="149" y="253" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.09;0.11;0.96;1"/>
+    <rect x="182" y="232" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="209" y="253" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <!-- F1..F4 (t2..t5) -->
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.15;0.17;0.96;1"/>
+    <rect x="242" y="232" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="269" y="254" text-anchor="middle" class="blk">F1</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.21;0.23;0.96;1"/>
+    <rect x="302" y="232" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="329" y="254" text-anchor="middle" class="blk">F2</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.27;0.29;0.96;1"/>
+    <rect x="362" y="232" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="389" y="254" text-anchor="middle" class="blk">F3</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.33;0.35;0.96;1"/>
+    <rect x="422" y="232" width="54" height="34" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+    <text x="449" y="254" text-anchor="middle" class="blk">F4</text>
+  </g>
+  <!-- B4..B1 (t6..t9) -->
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.39;0.41;0.96;1"/>
+    <rect x="482" y="232" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="509" y="254" text-anchor="middle" class="blk">B4</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.45;0.47;0.96;1"/>
+    <rect x="542" y="232" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="569" y="254" text-anchor="middle" class="blk">B3</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.51;0.53;0.96;1"/>
+    <rect x="602" y="232" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="629" y="254" text-anchor="middle" class="blk">B2</text>
+  </g>
+  <g opacity="0.2"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.2;0.2;1;1;0.2" keyTimes="0;0.57;0.59;0.96;1"/>
+    <rect x="662" y="232" width="54" height="34" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+    <text x="689" y="254" text-anchor="middle" class="blk">B1</text>
+  </g>
+  <!-- Bubbles t10, t11 -->
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.63;0.65;0.96;1"/>
+    <rect x="722" y="232" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="749" y="253" text-anchor="middle" class="bub">气泡</text>
+  </g>
+  <g opacity="0.25"><animate attributeName="opacity" dur="6.4s" repeatCount="indefinite" values="0.25;0.25;1;1;0.25" keyTimes="0;0.69;0.71;0.96;1"/>
+    <rect x="782" y="232" width="54" height="34" rx="6" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="4 2"/>
+    <text x="809" y="253" text-anchor="middle" class="bub">气泡</text>
+  </g>
+
+  <!-- Footer Legend & Formula -->
+  <rect x="20" y="297" width="18" height="12" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.3"/>
+  <text x="44" y="307" class="leg">F = 前向 Forward</text>
+
+  <rect x="164" y="297" width="18" height="12" rx="3" fill="#D1FAE5" stroke="#059669" stroke-width="1.3"/>
+  <text x="188" y="307" class="leg">B = 反向 Backward</text>
+
+  <rect x="316" y="297" width="18" height="12" rx="3" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <text x="340" y="307" class="leg">气泡 = GPU 空闲等待</text>
+
+  <line x1="484" y1="300" x2="502" y2="306" stroke="#2563EB" stroke-width="1.6"/>
+  <line x1="506" y1="306" x2="524" y2="300" stroke="#059669" stroke-width="1.6"/>
+  <text x="532" y="307" class="leg">P2P Send/Recv 跨卡交接</text>
+
+  <text x="20" y="330" class="note">气泡率公式：(P - 1) / (M + P - 1) = (3 - 1) / (4 + 3 - 1) = 33.3%（增大 Micro-batch 数 M 或改用 1F1B / DualPipe 可大幅压缩气泡）</text>
+</svg>

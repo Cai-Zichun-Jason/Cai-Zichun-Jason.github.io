@@ -18,7 +18,7 @@ image:
 
 与我们在计算机网络中所学的、以 `Send` / `Receive` 为基础的 **点对点通信（Point-to-Point Communication）** 不同，**集合通信（Collective Communication）** 是一类面向多处理器协同计算，用于完成全局数据交换或归约计算的通信操作，隶属于并行计算与高性能计算的学科体系。
 
-![集合通信的学科脉络](/images/posts/集合通信-学科脉络.svg)
+![集合通信的学科脉络](集合通信-学科脉络.svg)
 
 该领域的经典标准为 **MPI（Message Passing Interface，消息传递接口）**。广为人知的 `Open MPI` 是该标准的开源实现，而 NVIDIA 的 `NCCL` 集合通信库则针对 GPU 及其互连网络进行了优化，其通信原语与 `MPI` 具有相似的语义。
 
@@ -41,7 +41,7 @@ image:
 
 值得注意的是，`MPI` 仅定义通信行为，并不限制其具体实现方式。在不同规模的并行计算及硬件互连条件下，可以选择不同的通信算法，以优化集合通信的性能。
 
-![不同集合通信算法的逻辑拓扑](/images/posts/网络拓扑.svg)
+![不同集合通信算法的逻辑拓扑](网络拓扑.svg)
 
 接下来，我们将针对主流大模型并行策略中涉及的四种核心集合通信原语进行进一步分析。
 
@@ -76,7 +76,7 @@ image:
 
 ### 0.1.1 AllGather
 
-![AllGather 动画示意](/images/posts/allgather.svg)
+![AllGather 动画示意](allgather.svg)
 
 ```text
 通信前：                  通信后：
@@ -106,7 +106,7 @@ image:
 
 ### 0.1.2 ReduceScatter
 
-![ReduceScatter 动画示意](/images/posts/reducescatter.svg)
+![ReduceScatter 动画示意](reducescatter.svg)
 
 ```text
 通信前（局部计算结果）：         通信后（归约求和 + 分片）：
@@ -133,7 +133,7 @@ image:
 
 ### 0.1.3 AllReduce
 
-![AllReduce 动画示意](/images/posts/allreduce.svg)
+![AllReduce 动画示意](allreduce.svg)
 
 ```text
 通信前（局部计算结果）：         通信后（完整归约结果）：
@@ -218,7 +218,7 @@ image:
 
 ### 0.1.4 All-to-All
 
-![All-to-All 动画示意](/images/posts/alltoall.svg)
+![All-to-All 动画示意](alltoall.svg)
 
 ```text
 通信前（按行/发送方切分）：       通信后（按列/接收方切分）：
@@ -275,7 +275,7 @@ image:
 
 对于主流 Transformer 模型，Transformer Block 是我们分析并行策略的基本单元，其内部的数据流向如下：
 
-![Transformer Block 数据流动示意图](/images/posts/transformer_flow.svg)
+![Transformer Block 数据流动示意图](transformer_flow.svg)
 
 从上图中，我们可以从四种不同的切分维度来理解四种并行策略：
 
@@ -292,7 +292,7 @@ image:
 
 Transformer Block 中，在 Attention 模块之后的前馈神经网络（`FFN`，Feed-Forward Network）部分，现代大模型主要采用以下几种架构：
 
-![Dense vs. 标准 MoE vs. Shared Expert + MoE 对比流动图](/images/posts/dense_moe_shared_moe.svg)
+![Dense vs. 标准 MoE vs. Shared Expert + MoE 对比流动图](dense_moe_shared_moe.svg)
 
 - **Dense FFN（如 Llama / Qwen-Dense）**：所有 Token 都经过同一个 FFN，参与计算的是该 FFN 的全部参数。结构简单，但随着 FFN 参数量增加，单 Token 的计算量也随之增长。
 
@@ -458,7 +458,7 @@ GPU 0（第 1~20 层）◀── GPU 1（第 21~40 层）◀── GPU 2（第 4
 
 在预训练中，同时存在前向（`F`）与反向（`B`），通常将一个大 Batch 拆分为多个 Micro-batch，依次送入流水线，以减少 GPU 空闲等待形成的 **气泡（Bubble）**。
 
-![PP 流水线气泡动态示意](/images/posts/pp_bubble.svg)
+![PP 流水线气泡动态示意](pp_bubble.svg)
 
 - **工程演进**：从 GPipe 到 1F1B、Interleaved 1F1B，以及 DualPipe 等调度方案，通过调整前向与反向计算的执行顺序，改善流水线利用率、激活显存占用以及计算与通信的重叠。
 - **推理场景**：推理只有前向传播，单个请求仍需依次经过所有 Stage。因此，PP 通常不以降低单请求延迟为主要目标，而是用于扩展模型容量，并通过多请求流水线提升整体吞吐。
