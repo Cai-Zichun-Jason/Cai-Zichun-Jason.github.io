@@ -56,12 +56,7 @@ tags:
 featured: true
 
 # Custom links
-links:
-  - type: link
-    name: arXiv
-    url: https://arxiv.org/abs/2609.27424
-  - type: code
-    url: https://github.com/
+links: []
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
