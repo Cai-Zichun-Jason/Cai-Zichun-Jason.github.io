@@ -18,7 +18,7 @@ bio: >
   Hyperledger Fabric and blockchain-based data sharing platforms.
 
 # Avatar image
-avatar: me.jpg
+avatar: avatar.jpg
 
 # Social accounts
 social:

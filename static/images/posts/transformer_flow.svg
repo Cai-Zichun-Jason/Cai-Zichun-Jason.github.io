@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="svg-tf" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" width="640" height="580">
+  <style>
+    #svg-tf text { font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', sans-serif; }
+    #svg-tf .title { font-size: 16.5px; font-weight: 700; fill: #0F172A; }
+    #svg-tf .sub { font-size: 12px; fill: #64748B; }
+    #svg-tf .sec { font-size: 12px; font-weight: 700; fill: #1E3A8A; }
+    #svg-tf .sec-v { font-size: 12px; font-weight: 700; fill: #5B21B6; }
+    #svg-tf .lbl { font-size: 12px; font-weight: 700; fill: #0F172A; }
+    #svg-tf .lbl-sm { font-size: 11px; fill: #475569; }
+    #svg-tf .skip { font-size: 11px; font-weight: 600; fill: #64748B; }
+    #svg-tf .tag-t { font-size: 12px; font-weight: 700; fill: #0F172A; }
+    #svg-tf .tag-s { font-size: 11px; fill: #475569; }
+  </style>
+
+  <!-- Outer Card -->
+  <rect x="1" y="1" width="638" height="578" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <text x="20" y="28" class="title">标准 Transformer Block 数据流动示意图（Pre-Norm）</text>
+  <text x="20" y="47" class="sub">张量 X [B, S, H] 自上而下流动 · 残差旁路同步汇合 · 右侧标注 4 种并行切分位置</text>
+  <line x1="20" y1="56" x2="620" y2="56" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Module Containers (background rects only; titles drawn above lines!) -->
+  <rect x="34" y="168" width="340" height="142" rx="10" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.5"/>
+  <rect x="34" y="408" width="340" height="78" rx="10" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.5"/>
+
+  <!-- Flow Paths -->
+  <!-- Input -> Branch 1 -->
+  <path id="tf-s0" d="M 204 102 L 204 116" fill="none" stroke="#94A3B8" stroke-width="2"/>
+
+  <!-- Residual Skip 1 (right arc) -->
+  <path id="tf-r1" d="M 204 116 L 382 116 C 396 116, 402 124, 402 138 L 402 316 C 402 328, 396 334, 382 334 L 220 334" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="412" y="236" text-anchor="middle" class="skip" transform="rotate(90 412 236)">残差直连 (Skip)</text>
+
+  <!-- Main 1: Branch 1 -> Norm1 -> QKV split -->
+  <path id="tf-m1a" d="M 204 116 L 204 176" fill="none" stroke="#64748B" stroke-width="2"/>
+  <path id="tf-q" d="M 204 176 C 204 188, 106 184, 106 196 L 106 232 C 106 244, 150 242, 160 248" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-opacity="0.7"/>
+  <path id="tf-k" d="M 204 176 L 204 248" fill="none" stroke="#059669" stroke-width="1.8" stroke-opacity="0.7"/>
+  <path id="tf-v" d="M 204 176 C 204 188, 302 184, 302 196 L 302 232 C 302 244, 258 242, 248 248" fill="none" stroke="#D97706" stroke-width="1.8" stroke-opacity="0.7"/>
+  <path id="tf-m1b" d="M 204 260 L 204 318" fill="none" stroke="#2563EB" stroke-width="2" stroke-opacity="0.8"/>
+
+  <!-- Add 1 -> Branch 2 -->
+  <path id="tf-smid" d="M 204 348 L 204 360" fill="none" stroke="#64748B" stroke-width="2"/>
+
+  <!-- Residual Skip 2 (right arc) -->
+  <path id="tf-r2" d="M 204 360 L 382 360 C 396 360, 402 368, 402 380 L 402 494 C 402 504, 396 510, 382 510 L 220 510" fill="none" stroke="#94A3B8" stroke-width="2" stroke-dasharray="5 3"/>
+  <text x="412" y="438" text-anchor="middle" class="skip" transform="rotate(90 412 438)">残差直连</text>
+
+  <!-- Main 2: Branch 2 -> Norm2 -> Dense/MoE -> Add 2 -->
+  <path id="tf-m2a" d="M 204 360 L 204 416" fill="none" stroke="#64748B" stroke-width="2"/>
+  <path id="tf-dense" d="M 204 416 C 204 428, 122 424, 122 436 L 122 478 C 122 496, 178 504, 190 510" fill="none" stroke="#059669" stroke-width="1.8" stroke-opacity="0.7"/>
+  <path id="tf-moe" d="M 204 416 C 204 428, 286 424, 286 436 L 286 478 C 286 496, 230 504, 218 510" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-opacity="0.7"/>
+
+  <!-- Add 2 -> Output Y -->
+  <path id="tf-send" d="M 204 524 L 204 538" fill="none" stroke="#059669" stroke-width="2.2"/>
+
+  <!-- Branch dots -->
+  <circle cx="204" cy="116" r="3.5" fill="#475569"/>
+  <circle cx="204" cy="360" r="3.5" fill="#475569"/>
+
+  <!-- Nodes -->
+  <!-- Input X -->
+  <rect x="128" y="68" width="152" height="34" rx="8" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.6"/>
+  <text x="204" y="89" text-anchor="middle" class="lbl">输入 X  [B, S, H]</text>
+
+  <!-- Norm 1 -->
+  <rect x="144" y="130" width="120" height="26" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="204" y="147" text-anchor="middle" class="lbl">RMSNorm</text>
+
+  <!-- Q, K, V -->
+  <rect x="66" y="196" width="80" height="26" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="106" y="213" text-anchor="middle" class="lbl">Q 投影</text>
+  <rect x="164" y="196" width="80" height="26" rx="6" fill="#D1FAE5" stroke="#059669" stroke-width="1.4"/>
+  <text x="204" y="213" text-anchor="middle" class="lbl">K 投影</text>
+  <rect x="262" y="196" width="80" height="26" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="1.4"/>
+  <text x="302" y="213" text-anchor="middle" class="lbl">V 投影</text>
+
+  <!-- Multi-Head Attn -->
+  <rect x="78" y="236" width="252" height="28" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.8"/>
+  <text x="204" y="254" text-anchor="middle" class="lbl">多头自注意力（Multi-Head Attention）</text>
+
+  <!-- O Projection -->
+  <rect x="132" y="274" width="144" height="26" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.4"/>
+  <text x="204" y="291" text-anchor="middle" class="lbl">Output 线性投影</text>
+
+  <!-- Add 1 -->
+  <circle cx="204" cy="334" r="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#FFFFFF;#FFFFFF;#DBEAFE;#FFFFFF;#FFFFFF" keyTimes="0;0.41;0.46;0.52;1"/>
+  </circle>
+  <text x="204" y="340" text-anchor="middle" font-size="17" font-weight="700" fill="#1E3A8A">+</text>
+
+  <!-- Norm 2 -->
+  <rect x="144" y="372" width="120" height="26" rx="6" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.4"/>
+  <text x="204" y="389" text-anchor="middle" class="lbl">RMSNorm</text>
+
+  <!-- Dense & MoE options inside FFN block -->
+  <rect x="48" y="434" width="144" height="42" rx="7" fill="#D1FAE5" stroke="#059669" stroke-width="1.4"/>
+  <text x="120" y="452" text-anchor="middle" class="lbl">Dense: 大 FFN</text>
+  <text x="120" y="468" text-anchor="middle" class="lbl-sm">升维 → 激活 → 降维</text>
+
+  <text x="204" y="459" text-anchor="middle" class="lbl-sm">或</text>
+
+  <rect x="216" y="434" width="144" height="42" rx="7" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.4"/>
+  <text x="288" y="452" text-anchor="middle" class="lbl">MoE: 路由 + 专家</text>
+  <text x="288" y="468" text-anchor="middle" class="lbl-sm">Router 选 Top-K 算</text>
+
+  <!-- Add 2 -->
+  <circle cx="204" cy="510" r="14" fill="#FFFFFF" stroke="#059669" stroke-width="2">
+    <animate attributeName="fill" dur="4.8s" repeatCount="indefinite" values="#FFFFFF;#FFFFFF;#D1FAE5;#FFFFFF;#FFFFFF" keyTimes="0;0.82;0.87;0.93;1"/>
+  </circle>
+  <text x="204" y="516" text-anchor="middle" font-size="17" font-weight="700" fill="#065F46">+</text>
+
+  <!-- Output Y -->
+  <rect x="122" y="536" width="164" height="32" rx="8" fill="#D1FAE5" stroke="#059669" stroke-width="1.6"/>
+  <text x="204" y="556" text-anchor="middle" class="lbl">输出 Y（堆叠 × L 层）</text>
+
+  <!-- Module Titles (top-left aligned, completely clear of center flow line x=204!) -->
+  <text x="46" y="185" text-anchor="start" class="sec">1. Attention 模块</text>
+  <text x="362" y="185" text-anchor="end" class="lbl-sm">Token 间上下文交互</text>
+
+  <text x="46" y="425" text-anchor="start" class="sec-v">2. FFN / MoE 模块</text>
+  <text x="362" y="425" text-anchor="end" class="lbl-sm">单 Token 特征变换</text>
+
+  <!-- Right Sidebar: 4D Parallelism Cut Annotations aligned to exact modules -->
+  <line x1="432" y1="68" x2="432" y2="566" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 3"/>
+
+  <!-- DP callout -->
+  <rect x="448" y="68" width="174" height="46" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.3"/>
+  <text x="460" y="87" class="tag-t">DP（数据并行）</text>
+  <text x="460" y="104" class="tag-s">切输入 Batch B 维度</text>
+
+  <!-- TP callout -->
+  <rect x="448" y="206" width="174" height="62" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.3"/>
+  <text x="460" y="226" class="tag-t">TP（张量并行）</text>
+  <text x="460" y="244" class="tag-s">切层内 Q/K/V/O 矩阵</text>
+  <text x="460" y="259" class="tag-s">与 FFN 线性层（单机内）</text>
+
+  <!-- EP callout -->
+  <rect x="448" y="418" width="174" height="58" rx="8" fill="#F5F3FF" stroke="#C4B5FD" stroke-width="1.3"/>
+  <text x="460" y="438" class="tag-t">EP（专家并行）</text>
+  <text x="460" y="456" class="tag-s">切 MoE 层多个专家</text>
+  <text x="460" y="470" class="tag-s">（成对 All-to-All）</text>
+
+  <!-- PP callout -->
+  <rect x="448" y="520" width="174" height="48" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.3"/>
+  <text x="460" y="540" class="tag-t">PP（流水线并行）</text>
+  <text x="460" y="557" class="tag-s">按堆叠层数 L 纵切（跨机）</text>
+
+  <!-- Animated Data Flow Particles (4.8s synchronized cycle) -->
+  <circle r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.4" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.05;1" calcMode="linear"><mpath href="#tf-s0"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.04;0.06;1"/>
+  </circle>
+
+  <circle r="4.5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.3" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.05;0.44;1" calcMode="linear"><mpath href="#tf-r1"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.06;0.43;0.45;1"/>
+  </circle>
+
+  <circle r="4.6" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.3" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.05;0.17;1" calcMode="linear"><mpath href="#tf-m1a"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.04;0.06;0.16;0.18;1"/>
+  </circle>
+
+  <circle r="4.4" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.2" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.17;0.33;1" calcMode="linear"><mpath href="#tf-q"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.18;0.32;0.34;1"/>
+  </circle>
+  <circle r="4.4" fill="#059669" stroke="#FFFFFF" stroke-width="1.2" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.17;0.33;1" calcMode="linear"><mpath href="#tf-k"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.18;0.32;0.34;1"/>
+  </circle>
+  <circle r="4.4" fill="#D97706" stroke="#FFFFFF" stroke-width="1.2" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.17;0.33;1" calcMode="linear"><mpath href="#tf-v"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.16;0.18;0.32;0.34;1"/>
+  </circle>
+
+  <circle r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.4" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.33;0.44;1" calcMode="linear"><mpath href="#tf-m1b"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.32;0.34;0.43;0.45;1"/>
+  </circle>
+
+  <circle r="4.8" fill="#2563EB" stroke="#FFFFFF" stroke-width="1.4" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.46;0.51;1" calcMode="linear"><mpath href="#tf-smid"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.45;0.47;0.50;0.52;1"/>
+  </circle>
+
+  <circle r="4.5" fill="#64748B" stroke="#FFFFFF" stroke-width="1.3" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.51;0.85;1" calcMode="linear"><mpath href="#tf-r2"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.50;0.52;0.84;0.86;1"/>
+  </circle>
+
+  <circle r="4.6" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.3" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.51;0.62;1" calcMode="linear"><mpath href="#tf-m2a"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.50;0.52;0.61;0.63;1"/>
+  </circle>
+
+  <circle r="4.5" fill="#059669" stroke="#FFFFFF" stroke-width="1.3" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.62;0.85;1" calcMode="linear"><mpath href="#tf-dense"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.61;0.63;0.84;0.86;1"/>
+  </circle>
+  <circle r="4.5" fill="#7C3AED" stroke="#FFFFFF" stroke-width="1.3" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.62;0.85;1" calcMode="linear"><mpath href="#tf-moe"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.61;0.63;0.84;0.86;1"/>
+  </circle>
+
+  <circle r="5" fill="#059669" stroke="#FFFFFF" stroke-width="1.4" opacity="0">
+    <animateMotion dur="4.8s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.87;0.95;1" calcMode="linear"><mpath href="#tf-send"/></animateMotion>
+    <animate attributeName="opacity" dur="4.8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.86;0.88;0.94;0.97;1"/>
+  </circle>
+</svg>
