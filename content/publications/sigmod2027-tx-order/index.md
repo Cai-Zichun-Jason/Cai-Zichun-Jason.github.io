@@ -57,8 +57,9 @@ featured: true
 
 # Custom links
 links:
-  - type: pdf
-    url: ""
+  - type: link
+    name: arXiv
+    url: https://arxiv.org/abs/2609.27424
   - type: code
     url: https://github.com/
 

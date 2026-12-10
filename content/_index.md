@@ -40,7 +40,7 @@ sections:
       text: |-
         I'm a Ph.D. student at City University of Hong Kong, researching AI Infra, Distributed Systems, and AI Agent.
         
-        My work focuses on building infrastructure for AI systems, scalable distributed protocols, and autonomous agents for DeFi applications. Previously, I worked as a Research Assistant at Hong Kong Polytechnic University, developing Hyperledger Fabric-based solutions.
+        My work focuses on building infrastructure for AI systems, scalable distributed protocols, and autonomous agents for DeFi applications.
 
         Please reach out to collaborate 😃
     design:

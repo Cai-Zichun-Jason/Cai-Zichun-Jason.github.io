@@ -62,6 +62,9 @@ featured: true
 links:
   - type: pdf
     url: EVAGE.pdf
+  - type: link
+    name: arXiv
+    url: https://arxiv.org/abs/2609.27424
   - type: code
     url: https://github.com/
 
