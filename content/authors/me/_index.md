@@ -1,6 +1,6 @@
 ---
 # Display name
-name: Zichun Cai 蔡梓淳
+name: Zichun Cai
 
 # Username (this should match the folder name)
 authors:

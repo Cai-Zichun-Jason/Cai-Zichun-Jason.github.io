@@ -1,0 +1,115 @@
+schema: hugoblox/author/v1
+slug: me
+is_owner: true
+image:
+  filename: avatar.jpg
+  alt: Zichun Cai
+name:
+  display: Zichun Cai
+  given: Zichun
+  family: Cai
+  alternate: ''  # Example: 王伟
+  pronunciation: ''  # Example: Wáng Wěi
+  pronouns: ''  # he/him
+postnominals: []
+status:
+  icon: ''
+role: Ph.D. Student in Computer Science
+bio: |
+  Ph.D. Student at the [SID Lab](https://chenyuanwu.com/group/), City University of Hong Kong,
+  supervised by Prof. Chenyuan Wu.
+
+  Currently based at [ShenzhenHEX](https://www.slai.edu.cn/).
+
+  Research interests include AI Infra, Distributed Systems, and AI Agent.
+
+  Previously Research Assistant at Hong Kong Polytechnic University, working on
+  Hyperledger Fabric and blockchain-based data sharing platforms.
+
+affiliations:
+  - name: City University of Hong Kong
+    url: https://www.cityu.edu.hk/
+  - name: SID Lab
+    url: https://chenyuanwu.com/group/
+
+links:
+  - icon: at-symbol
+    url: mailto:zichuncai2-c@my.cityu.edu.hk
+    label: E-mail Me
+  - icon: brands/github
+    url: https://github.com/Cai-Zichun-Jason
+  - icon: academicons/google-scholar
+    url: https://scholar.google.com/
+
+interests:
+  - AI Infrastructure
+  - Distributed Systems
+  - AI Agents
+  - DeFi & MEV
+  - Blockchain Technology
+
+education:
+  - degree: Ph.D. in Computer Science
+    institution: City University of Hong Kong
+    start: 2025-09-01
+    end: 2029-06-30
+    summary: |
+      Ph.D. candidate researching AI Infra, Distributed Systems, and AI Agent.
+    button:
+      text: Download dissertation
+      url: /uploads/resume.pdf
+      icon: hero/arrow-down-tray
+  - degree: M.Sc. in Information Technology
+    institution: Hong Kong University of Science and Technology
+    start: 2022-09-01
+    end: 2023-12-01
+  - degree: B.Eng. in Information Engineering
+    institution: Sun Yat-sen University
+    start: 2018-09-01
+    end: 2022-06-30
+
+experience:
+  - role: Research Assistant
+    org: Internet & Mobile Computing Lab (IMCL), Hong Kong Polytechnic University
+    start: 2024-04-01
+    end: 2025-03-31
+    summary: |
+      Developed Hyperledger Fabric-based solutions for blockchain data sharing platforms.
+    button:
+      text: View portfolio
+      url: /
+      icon: hero/arrow-down-tray
+
+skills:
+  - name: Technical Skills
+    items:
+      - label: Go
+        level: 5
+      - label: Python
+        level: 5
+      - label: Kubernetes
+        level: 4
+      - label: Docker
+        level: 4
+      - label: React.js
+        level: 4
+      - label: Rust
+        level: 3
+  - name: Research & Communication
+    items:
+      - label: Academic Writing
+        level: 4
+      - label: Conference Presentations
+        level: 3
+      - label: Grant Proposals
+        level: 3
+
+languages:
+  - name: Chinese (Cantonese)
+    level: 5
+    label: Native
+  - name: English
+    level: 4
+    label: Fluent
+
+awards: []
