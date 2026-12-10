@@ -19,7 +19,7 @@ bio: |
   Ph.D. Student at the [SID Lab](https://chenyuanwu.com/), City University of Hong Kong,
   supervised by Prof. Chenyuan Wu.
 
-  Joint Ph.D. supervision at [Shenzhen Loop-Area Institute (SLAI)](https://www.slai.edu.cn/),
+  联合培养 at [Shenzhen Loop-Area Institute (SLAI)](https://www.slai.edu.cn/),
   supervised by Prof. [Lin William Cong](https://www.linwilliamcong.com/).
 
   Currently based at Shenzhen, China.
@@ -69,6 +69,18 @@ education:
     end: 2022-06-30
 
 experience:
+  - role: Research Intern
+    org:
+      name: Lyquor Labs
+      url: https://lyquor.xyz/
+    start: 2026-08-01
+    end: ''
+    summary: |
+      Chain-Level DNS, Pub-Sub Protocol, etc.
+    button:
+      text: View portfolio
+      url: /
+      icon: hero/arrow-down-tray
   - role: Research Assistant
     org: Internet & Mobile Computing Lab (IMCL), Hong Kong Polytechnic University
     start: 2024-04-01
