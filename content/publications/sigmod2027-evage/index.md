@@ -61,14 +61,14 @@ featured: true
 # Custom links
 links:
   - type: pdf
-    url: ""
+    url: EVAGE.pdf
   - type: code
     url: https://github.com/
 
 # Featured image
 # To use, add an image named `featured.jpg/png` to your page's folder.
 image:
-  caption: 'Image credit: [**Unsplash**](https://unsplash.com/)'
+  caption: ''
   focal_point: ''
   preview_only: false
 
