@@ -38,9 +38,9 @@ sections:
       title: '📚 My Research'
       subtitle: ''
       text: |-
-        Use this area to speak to your mission. I'm a research scientist in the Moonshot team at DeepMind. I blog about machine learning, deep learning, and moonshots.
-
-        I apply a range of qualitative and quantitative methods to comprehensively investigate the role of science and technology in the economy.
+        I'm a Ph.D. student at City University of Hong Kong, researching AI Infra, Distributed Systems, and AI Agent.
+        
+        My work focuses on building infrastructure for AI systems, scalable distributed protocols, and autonomous agents for DeFi applications. Previously, I worked as a Research Assistant at Hong Kong Polytechnic University, developing Hyperledger Fabric-based solutions.
 
         Please reach out to collaborate 😃
     design:
