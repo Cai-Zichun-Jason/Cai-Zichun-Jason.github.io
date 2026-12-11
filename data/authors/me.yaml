@@ -68,17 +68,12 @@ education:
 
 experience:
   - role: Research Intern
-    org:
-      name: Lyquor Labs
-      url: https://lyquor.xyz/
+    org: Lyquor Labs
+    org_url: https://lyquor.xyz/
     start: 2026-08-01
     end: ''
     summary: |
       Chain-Level DNS, Pub-Sub Protocol, etc.
-    button:
-      text: View portfolio
-      url: /
-      icon: hero/arrow-down-tray
   - role: Research Assistant
     org: Internet & Mobile Computing Lab (IMCL), Hong Kong Polytechnic University
     start: 2024-04-01

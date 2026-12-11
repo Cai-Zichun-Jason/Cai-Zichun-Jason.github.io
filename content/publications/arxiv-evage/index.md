@@ -23,12 +23,9 @@ publishDate: '2026-09-01T00:00:00Z'
 # Publication type.
 # Accepts a single type but formatted as a YAML list (for Hugo requirements).
 # Enter a publication type from the CSL standard.
-publication_types: ['paper-conference']
+publication_types: ['preprint']
 
-# Publication metadata — structured fields used by citation styles and BibTeX export.
-publication:
-  name: "ACM SIGMOD International Conference on Management of Data"
-  short_name: "SIGMOD 2027"
+# Publication metadata
 
 peer_reviewed: false
 
