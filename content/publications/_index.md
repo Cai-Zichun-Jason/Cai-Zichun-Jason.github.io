@@ -1,12 +1,22 @@
 ---
-title: Publications
-cms_exclude: true
+title: 'Publications'
+date: 2024-05-19
+type: landing
 
-# View.
-view: citation
-
-# Optional header image (relative to `static/media/` folder).
-banner:
-  caption: ''
-  image: ''
+# Page sections
+sections:
+  - block: collection
+    content:
+      title: Selected Publications
+      text: 'My research on MEV, multi-agent systems, and distributed systems.'
+      filters:
+        folders:
+          - publications
+    design:
+      view: article-grid
+      fill_image: false
+      columns: 2
+      show_date: false
+      show_read_time: false
+      show_read_more: false
 ---
