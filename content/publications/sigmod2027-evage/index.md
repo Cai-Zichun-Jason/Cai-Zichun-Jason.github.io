@@ -30,9 +30,7 @@ publication:
   name: "ACM SIGMOD International Conference on Management of Data"
   short_name: "SIGMOD 2027"
 
-peer_reviewed: true
-open_access: true
-license: CC-BY-4.0
+peer_reviewed: false
 
 # Awards, honors, and recognitions. Surfaced as badges on the page and in listings.
 # awards:
