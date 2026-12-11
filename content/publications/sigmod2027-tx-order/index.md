@@ -8,13 +8,10 @@ authors:
   - Chenyuan Wu
   - Mohammad Javad Amiri
 
-author_notes:
-  - "Equal contribution"
-
-date: '2026-12-01T00:00:00Z'
+date: '2026-09-01T00:00:00Z'
 
 # Schedule page publish date (NOT publication's date).
-publishDate: '2026-12-01T00:00:00Z'
+publishDate: '2026-09-01T00:00:00Z'
 
 # Publication type.
 # Accepts a single type but formatted as a YAML list (for Hugo requirements).
@@ -27,8 +24,7 @@ publication:
   short_name: "SIGMOD 2027"
 
 peer_reviewed: true
-open_access: true
-license: CC-BY-4.0
+open_access: false
 
 # Awards, honors, and recognitions. Surfaced as badges on the page and in listings.
 # awards:
