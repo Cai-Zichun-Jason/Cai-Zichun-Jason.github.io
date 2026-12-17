@@ -1,7 +1,7 @@
 ---
-title: "GPU 计算与通信：从并行计算到 LLM 训推"
+title: "GPU 计算与通信（完整版）：从并行计算到 LLM 训推"
 date: 2026-12-14
-description: "从 GPU 计算存储结构与并行计算性能模型出发，结合 H100、B300 与昇腾 950DT 量化分析 LLM 推理与训练任务"
+description: "完整版：从 GPU 计算存储结构与并行计算性能模型出发，结合 H100、B300 与昇腾 950DT 量化分析 LLM 推理与训练全流程"
 tags:
   - GPU Architecture
   - AI Infra
